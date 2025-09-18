@@ -63,9 +63,11 @@ class _KjupyterEnv:
     def load(cls):
         fields = attrs.fields(cls)
         vals = {
-            field.name: field.type(val)
-            if (val := os.environ.get(cls.get_env_var(field.name))) is not None
-            else field.type()
+            field.name: (
+                field.type(val)
+                if (val := os.environ.get(cls.get_env_var(field.name))) is not None
+                else field.type()
+            )
             for field in fields
             if field.type is not attrs.NOTHING and field.type is not None
         }

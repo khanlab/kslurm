@@ -32,9 +32,10 @@ class CliParamsZipped(NamedTuple):
 
 
 @st.composite
-def keyword_arg(draw: st.DrawFn, match_space: list[str] = []):
+def keyword_arg(draw: st.DrawFn, match_space: list[str] = None):
     alphabet = st.characters(blacklist_categories=("Cs", "Zs"))
     if not match_space:
+        match_space = []
         match = draw(st.text(alphabet, min_size=1))
     else:
         match = draw(st.sampled_from(match_space))

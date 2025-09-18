@@ -94,18 +94,15 @@ class AbstractHelpTemplate(abc.ABC):
         raise NotImplementedError()
 
     @abc.abstractmethod
-    def update_meta(self, **kwargs: Any) -> Self:
-        ...
+    def update_meta(self, **kwargs: Any) -> Self: ...
 
     @abc.abstractmethod
     def row(
         self, name: str, help: str, default: Optional[str]
-    ) -> Union[list[HelpRow], HelpRow, None]:
-        ...
+    ) -> Union[list[HelpRow], HelpRow, None]: ...
 
     @abc.abstractproperty
-    def help(self) -> str:
-        ...
+    def help(self) -> str: ...
 
     def add_row(self, name: str, help: str, default: Optional[str]) -> None:
         new_row = self.row(name, help, default)
@@ -141,14 +138,11 @@ class Context:
 
 class ActionProtocol(Generic[T], Protocol):
     @property
-    def has_formatter(self) -> bool:
-        ...
+    def has_formatter(self) -> bool: ...
 
-    def with_converter(self, _converter: Callable[[str], T], /) -> Self:
-        ...
+    def with_converter(self, _converter: Callable[[str], T], /) -> Self: ...
 
-    def __call__(self, arg: str, parser: Parser[Any], context: Context) -> T:
-        ...
+    def __call__(self, arg: str, parser: Parser[Any], context: Context) -> T: ...
 
 
 @attr.frozen
@@ -197,12 +191,10 @@ class ParamInterface(abc.ABC, Generic[T]):
 
     @property
     @abc.abstractmethod
-    def value(self) -> T:
-        ...
+    def value(self) -> T: ...
 
     @abc.abstractmethod
-    def get_parsers(self) -> dict[str, Parser[Any]]:
-        ...
+    def get_parsers(self) -> dict[str, Parser[Any]]: ...
 
     @abc.abstractmethod
     @overload
@@ -211,8 +203,7 @@ class ParamInterface(abc.ABC, Generic[T]):
         parsers: dict[str, Parser[Any]],
         raw_values: Literal[False] = ...,
         updated: Literal[False] = ...,
-    ) -> tuple[dict[str, Any], dict[str, CommandLineError]]:
-        ...
+    ) -> tuple[dict[str, Any], dict[str, CommandLineError]]: ...
 
     @abc.abstractmethod
     @overload
@@ -221,8 +212,7 @@ class ParamInterface(abc.ABC, Generic[T]):
         parsers: dict[str, Parser[Any]],
         raw_values: Literal[True] = ...,
         updated: Literal[False] = ...,
-    ) -> tuple[dict[str, Any], dict[str, CommandLineError], dict[str, list[str]]]:
-        ...
+    ) -> tuple[dict[str, Any], dict[str, CommandLineError], dict[str, list[str]]]: ...
 
     @abc.abstractmethod
     @overload
@@ -231,8 +221,7 @@ class ParamInterface(abc.ABC, Generic[T]):
         parsers: dict[str, Parser[Any]],
         raw_values: Literal[False] = ...,
         updated: Literal[True] = ...,
-    ) -> tuple[dict[str, Any], dict[str, CommandLineError], dict[str, bool]]:
-        ...
+    ) -> tuple[dict[str, Any], dict[str, CommandLineError], dict[str, bool]]: ...
 
     @abc.abstractmethod
     @overload
@@ -246,8 +235,7 @@ class ParamInterface(abc.ABC, Generic[T]):
         dict[str, CommandLineError],
         dict[str, list[str]],
         dict[str, bool],
-    ]:
-        ...
+    ]: ...
 
     @abc.abstractmethod
     @overload
@@ -256,8 +244,7 @@ class ParamInterface(abc.ABC, Generic[T]):
         parsers: dict[str, Parser[Any]],
         raw_values: bool = ...,
         updated: bool = ...,
-    ) -> tuple[dict[str, Any], ...]:
-        ...
+    ) -> tuple[dict[str, Any], ...]: ...
 
     @abc.abstractmethod
     def read_parsers(
@@ -265,8 +252,7 @@ class ParamInterface(abc.ABC, Generic[T]):
         parsers: Any,
         raw_values: Any = False,
         updated: Any = False,
-    ) -> Any:
-        ...
+    ) -> Any: ...
 
     def _get_parser_extras(
         self,
@@ -296,12 +282,10 @@ class ParamInterface(abc.ABC, Generic[T]):
 class SimpleParsable(abc.ABC, Generic[T]):
     @property
     @abc.abstractmethod
-    def primary_parser(self) -> Parser[T]:
-        ...
+    def primary_parser(self) -> Parser[T]: ...
 
     @abc.abstractmethod
-    def with_primary_parser(self, parser: Parser[T]) -> Self:
-        ...
+    def with_primary_parser(self, parser: Parser[T]) -> Self: ...
 
 
 class Helpable(abc.ABC):

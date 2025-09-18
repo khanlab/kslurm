@@ -25,9 +25,9 @@ class MandatoryArgError(CommandLineError):
 
 
 class CommandLineErrorGroup(CommandLineError):
-    def __init__(self, msg: str, sub_errors: List[T] = []):
+    def __init__(self, msg: str, sub_errors: List[T] = None):
         super().__init__(msg)
-        self.sub_errors = sub_errors
+        self.sub_errors = sub_errors or []
 
 
 class TemplateError(Exception):

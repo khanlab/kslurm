@@ -72,15 +72,13 @@ class everything(BasicMatcher):
 @overload
 def option_chain(
     initializer: str, number: Literal[1], matcher: BasicMatcher
-) -> Callable[[str, Parser[Any], Context], bool]:
-    ...
+) -> Callable[[str, Parser[Any], Context], bool]: ...
 
 
 @overload
 def option_chain(
     initializer: str, number: Optional[int], matcher: BasicMatcher
-) -> Callable[[str, Parser[list[Any]], Context], bool]:
-    ...
+) -> Callable[[str, Parser[list[Any]], Context], bool]: ...
 
 
 def option_chain(initializer: str, number: Optional[int], matcher: BasicMatcher) -> Any:

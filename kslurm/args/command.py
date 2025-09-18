@@ -28,7 +28,7 @@ ModelType = Union[dict[str, Arg[Any]], type]
 Parsers = dict[str, Parser[Any]]
 
 
-def error(argv: list[str] = []):
+def error(argv: list[str] = None):
     return 1
 
 
@@ -106,8 +106,7 @@ def command(
     terminate_on_unknown: bool = ...,
     inline: bool = ...,
     allow_unknown: bool = False,
-) -> Callable[[_CommandFunc[P]], Command[P]]:
-    ...
+) -> Callable[[_CommandFunc[P]], Command[P]]: ...
 
 
 @overload
@@ -117,8 +116,7 @@ def command(
     terminate_on_unknown: Literal[True] = ...,
     inline: Literal[False] = ...,
     allow_unknown: bool = False,
-) -> Command[P]:
-    ...
+) -> Command[P]: ...
 
 
 def command(
@@ -147,12 +145,16 @@ def command(
                 f"{func.__name__}__Model__",
                 {
                     param.name: attr.attrib(
-                        default=param.default
-                        if param.default is not params.empty
-                        else attr.NOTHING,
-                        type=param.annotation
-                        if param.annotation is not params.empty
-                        else attr.NOTHING,
+                        default=(
+                            param.default
+                            if param.default is not params.empty
+                            else attr.NOTHING
+                        ),
+                        type=(
+                            param.annotation
+                            if param.annotation is not params.empty
+                            else attr.NOTHING
+                        ),
                     )
                     for param in params.parameters.values()
                 },

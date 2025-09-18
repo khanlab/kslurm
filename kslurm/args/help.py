@@ -97,11 +97,13 @@ class HelpText:
         command_line_example = Text.assemble(
             ("USAGE: ", "b"),
             script_name,
-            Text.from_markup(
-                " " + " ".join(it.chain.from_iterable(sorted_templates.values()))
-            )
-            if usages
-            else "",
+            (
+                Text.from_markup(
+                    " " + " ".join(it.chain.from_iterable(sorted_templates.values()))
+                )
+                if usages
+                else ""
+            ),
             (f" <{self.usage_suffix}>", "cyan") if self.usage_suffix else "",
             "\n",
         )

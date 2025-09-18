@@ -15,7 +15,7 @@ from kslurm.style import console
 METADATA_URL = "https://pypi.org/pypi/kslurm/json"
 
 
-def install(args: List[str], name: str, home_dir: str, entrypoints: List[str] = []):
+def install(args: List[str], name: str, home_dir: str, entrypoints: List[str] = None):
     console.print(
         "kslurm update is deprecated. If you haven't already, please switch to a pipx "
         "based install (follow the instructions on the README: "
