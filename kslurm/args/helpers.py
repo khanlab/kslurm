@@ -61,8 +61,7 @@ def read_parsers(
     parsers: dict[str, Parser[Any]],
     raw_values: Literal[False] = ...,
     updated: Literal[False] = ...,
-) -> tuple[dict[str, Any], dict[str, CommandLineError]]:
-    ...
+) -> tuple[dict[str, Any], dict[str, CommandLineError]]: ...
 
 
 @overload
@@ -71,8 +70,7 @@ def read_parsers(
     parsers: dict[str, Parser[Any]],
     raw_values: Literal[True] = ...,
     updated: Literal[False] = ...,
-) -> tuple[dict[str, Any], dict[str, CommandLineError], dict[str, list[str]]]:
-    ...
+) -> tuple[dict[str, Any], dict[str, CommandLineError], dict[str, list[str]]]: ...
 
 
 @overload
@@ -81,8 +79,7 @@ def read_parsers(
     parsers: dict[str, Parser[Any]],
     raw_values: Literal[False] = ...,
     updated: Literal[True] = ...,
-) -> tuple[dict[str, Any], dict[str, CommandLineError], dict[str, bool]]:
-    ...
+) -> tuple[dict[str, Any], dict[str, CommandLineError], dict[str, bool]]: ...
 
 
 @overload
@@ -93,8 +90,7 @@ def read_parsers(
     updated: Literal[True] = ...,
 ) -> tuple[
     dict[str, Any], dict[str, CommandLineError], dict[str, list[str]], dict[str, bool]
-]:
-    ...
+]: ...
 
 
 @overload
@@ -103,8 +99,7 @@ def read_parsers(
     parsers: dict[str, Parser[Any]],
     raw_values: bool = ...,
     updated: bool = ...,
-) -> tuple[dict[str, Any], ...]:
-    ...
+) -> tuple[dict[str, Any], ...]: ...
 
 
 def read_parsers(
@@ -176,9 +171,11 @@ def _at_least(__iter: Iterable[T], __n: int, __default: T, /):
 
 def _parse_description(desc: str):
     x = [
-        (match.group(1), match.group(2))
-        if (match := re.match(r"@([\w\.]+)[ ]+(.*)?$", line))
-        else (None, line)
+        (
+            (match.group(1), match.group(2))
+            if (match := re.match(r"@([\w\.]+)[ ]+(.*)?$", line))
+            else (None, line)
+        )
         for line in filter(None, desc.splitlines())
     ]
     main, *_params = _at_least(itx.split_before(x, lambda _: _[0], maxsplit=1), 1, None)

@@ -94,7 +94,6 @@ useLibraryCodeForTypes = true
 
 [tool.black]
 extend-exclude = '^/(typings|neuroglia_helpers)/.*$'
-extend-include = ["kslurm/.*$"]
 
 [tool.poe.tasks]
 setup = "pre-commit install"
